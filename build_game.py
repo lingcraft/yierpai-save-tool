@@ -331,9 +331,9 @@ SMALI_DIR = Path(r"D:\Personal Files\Reverse\APK修改")   # baksmali/smali + �
 #   smali.jar     → 同上 + antlr-runtime（140 个类引用，smali 语法解析）
 #   ⚠ args4j **不需要**：smali 1.x/早期 2.x 用它解析命令行，2.5.2 已改用 jcommander
 #     （两个 jar 里引用 org/kohsuke/args4j 的类数 = 0；去掉后反编译+回编译实测均正常）
-SMALI_LIBS = ["dexlib2-2.5.2.jar", "util-2.5.2.jar", "guava.jar", "jcommander-1.82.jar"]
+SMALI_LIBS = ["dexlib2.jar", "util.jar", "guava.jar", "jcommander.jar"]
 BAKSMALI_CP = ";".join(str(SMALI_DIR / j) for j in ["baksmali.jar"] + SMALI_LIBS)
-SMALI_CP = ";".join(str(SMALI_DIR / j) for j in ["smali.jar"] + SMALI_LIBS + ["antlr-runtime-3.5.3.jar"])
+SMALI_CP = ";".join(str(SMALI_DIR / j) for j in ["smali.jar"] + SMALI_LIBS + ["antlr-runtime.jar"])
 
 # 注入到 GodotActivity.onCreate 开头：引擎加载 3.6G pck 之前就检查权限并跳授权页，
 # 避免 GDScript 层 _ready() 申请时"游戏加载半天才弹"。
